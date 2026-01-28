@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Care | Clinical Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=IBM+Plex+Mono:wght@300;400;500;600&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #0a0a0a;
+            --clinical-teal: #0d9488;
+            --saffron: #f59e0b;
+            --clinical-red: #be123c;
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-base);
+            color: #e5e7eb;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .serif-heading {
+            font-family: 'Fraunces', serif;
+        }
+        .mono-data {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        
+        /* Subtle Grain Texture */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .mesh-gradient {
+            background: 
+                radial-gradient(at 0% 0%, hsla(170, 70%, 15%, 0.15) 0, transparent 50%),
+                radial-gradient(at 100% 100%, hsla(20, 70%, 15%, 0.1) 0, transparent 50%),
+                var(--bg-base);
+        }
+
+        .stagger-reveal > * {
+            opacity: 0;
+            transform: translateY(15px);
+            animation: reveal 0.6s ease-out forwards;
+        }
+        .stagger-reveal > *:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-reveal > *:nth-child(2) { animation-delay: 0.2s; }
+        .stagger-reveal > *:nth-child(3) { animation-delay: 0.3s; }
+        .stagger-reveal > *:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes reveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tap-target {
+            min-height: 52px;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "recharts": "https://esm.sh/recharts@^3.7.0"
+  }
+}
+</script>
+</head>
+<body class="mesh-gradient min-h-screen">
+    <div id="root"></div>
+</body>
+</html>

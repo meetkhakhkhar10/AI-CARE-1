@@ -1,0 +1,9 @@
+{
+  "name": "AI-Care Prototype",
+  "description": "A diagnostic assistance tool for frontline healthcare workers in underserved communities, providing early risk assessment for common diseases using AI logic.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
